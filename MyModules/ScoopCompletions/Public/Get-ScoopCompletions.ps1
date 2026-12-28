@@ -10,10 +10,6 @@ function Get-ScoopCompletions {
     Get-ScoopCompletions -ScoopHome "C:\Users\username\scoop"
     .EXAMPLE
     Get-ScoopCompletions
-    .NOTES
-    Toying with whether or not to include the Where block for filtering out symlinked directories.
-    Scoop installs apps into a "current" directory that is symlinked to the latest version.
-        `Where-Object { $null -eq $_.Directory.LinkType }` will filter out symlinked directories.
     #>
     [CmdletBinding()]
     param(

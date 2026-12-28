@@ -5,13 +5,13 @@ function Invoke-OpenRouterChat {
 
     .DESCRIPTION
     Sends a chat request to the OpenRouter API using the specified prompt
-    and model.
+    and model. When -Model is omitted, the request uses "openrouter/free".
 
     .PARAMETER Prompt
     The prompt to send to the chat model.
 
     .PARAMETER Model
-    The model to use for the chat request. Defaults to "openrouter/auto".
+    The model to use for the chat request. Defaults to "openrouter/free".
 
     .PARAMETER ApiKey
     The API key to use for the request. Defaults to the value of the

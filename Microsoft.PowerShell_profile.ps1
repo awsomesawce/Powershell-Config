@@ -6,24 +6,28 @@ $env:PAGER = "less"
 $env:PATH = "$env:USERPROFILE/bin;$env:PATH"
 
 # Edit PSModulePath
-$env:PSModulePath = @(
-    (Join-Path $PSScriptRoot 'MyModules')
-    $env:PSModulePath
-) -join [IO.Path]::PathSeparator
+$myModulesPath = Join-Path $PSScriptRoot 'MyModules'
+$modulePathEntries = $env:PSModulePath -split [regex]::Escape([string][IO.Path]::PathSeparator)
+if ($modulePathEntries -notcontains $myModulesPath) {
+    $env:PSModulePath = @(
+        $myModulesPath
+        $env:PSModulePath
+    ) -join [IO.Path]::PathSeparator
+}
 
 # Moved Get-InstalledThemes to MyUtils module
 
 $Script:msyslocation = "$env:USERPROFILE\scoop\apps\msys2\current"
 
-New-Alias -Name msysshell -Value "$msyslocation\msys2_shell.cmd" -Description "msys2_shell.cmd alias"
+Set-Alias -Name msysshell -Value "$msyslocation\msys2_shell.cmd" -Description "msys2_shell.cmd alias"
 
-New-Alias chtsh $env:USERPROFILE\Documents\BASICS\getChtsh.ps1 `
+Set-Alias chtsh $env:USERPROFILE\Documents\BASICS\getChtsh.ps1 `
     -Description "Chtsh function"
 
 # TODO: Move module to $env:PSModulePath
 Import-Module $env:USERPROFILE/Documents/BASICS/SearchTools/SearchTools.psd1
 
-new-alias g git -Description "Super short git invokation ftw.  1/3 the length!"
+Set-Alias g git -Description "Super short git invokation ftw.  1/3 the length!"
 
 # Extra completions - disable if shell startup is slow
 #(&mise activate pwsh) | out-string | Invoke-Expression

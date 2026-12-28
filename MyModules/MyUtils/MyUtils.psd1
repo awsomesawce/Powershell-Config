@@ -15,7 +15,7 @@ RootModule = 'MyUtils.psm1'
 ModuleVersion = '0.0.1'
 
 # Supported PSEditions
-# CompatiblePSEditions = @()
+CompatiblePSEditions = @('Desktop', 'Core')
 
 # ID used to uniquely identify this module
 GUID = '43a3b97f-563f-41db-8d1d-94cada82c509'
@@ -33,7 +33,7 @@ Copyright = '(c) Carl. All rights reserved.'
 Description = 'Miscellaneous utility functions for PowerShell'
 
 # Minimum version of the PowerShell engine required by this module
-# PowerShellVersion = ''
+PowerShellVersion = '5.1'
 
 # Name of the PowerShell host required by this module
 # PowerShellHostName = ''
@@ -98,7 +98,7 @@ PrivateData = @{
         Tags = @("ohmyposh", "fzf", "theme", "prompt")
 
         # A URL to the license for this module.
-        # LicenseUri = ''
+        LicenseUri = 'https://github.com/awsomesawce/Powershell-Config/blob/main/LICENSE'
 
         # A URL to the main website for this project.
         # ProjectUri = ''

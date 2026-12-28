@@ -4,17 +4,20 @@ Powershell config with a few homebrew modules.
 
 ## What's Included
 
-- `Get-InstalledThemes` - Gets a list of themes installed by [Oh-My-Posh]
-- `which` - a wrapper around Get-Command which simply returns the location of the command.
-
 ### Modules
 
 * `Formatters` - Contains PowerShell filters for transforming command output.
   * `Format-ScoopInfo` - A pipeline filter that formats `scoop info` output as a Markdown list item containing the package name, website, and description.
 
 * `ScoopCompletions` - A module that finds completion scripts for programs installed by [Scoop]. See my post about it [here][Post about ScoopCompletions].
+
 * `MyUtils` - A module that contains a few utility functions (for now).
+  * `Get-GitRepository` - Finds git repositories under a directory by looking for a `.git` folder.
+  * `Get-InstalledThemes` - Gets a list of themes installed by [Oh-My-Posh].
   * `Select-OmpTheme` - Use `fzf` to switch between [Oh-My-Posh] themes.
+
+* `PSOpenRouter` - A module for sending chat requests to the OpenRouter API.
+  * `Invoke-OpenRouterChat` - Sends a prompt to OpenRouter. Defaults to the `openrouter/free` model and reads the API key from `OPENROUTER_API_KEY`.
 
 
 ## What's Not Included

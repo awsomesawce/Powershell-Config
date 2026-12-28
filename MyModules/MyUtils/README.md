@@ -8,4 +8,25 @@ These are functions which I house here until I find a better place for them. The
 
 ## What's in it
 
-- `Select-OmpTheme` - Uses fzf to select an OhMyPosh theme from the list of installed themes, then changes to that theme.
+- `Get-GitRepository` - Finds git repositories under a directory by looking for a `.git` folder. Returns `DirectoryInfo` objects for each repository root.
+- `Get-InstalledThemes` - Lists Oh My Posh themes from `$env:POSH_THEMES_PATH`.
+- `Select-OmpTheme` - Uses `fzf` to select an Oh My Posh theme from the installed themes, then applies that theme.
+
+## Usage
+
+```powershell
+# Find git repositories that are direct children of a directory
+Get-GitRepository ~/src
+
+# Search nested directories, up to three levels deep
+Get-GitRepository ~/src -Recurse -Depth 3 |
+    Select-Object -ExpandProperty FullName
+
+# List installed Oh My Posh themes
+Get-InstalledThemes
+
+# Pick a theme with fzf and apply it to the current session
+Select-OmpTheme
+```
+
+`Get-InstalledThemes` and `Select-OmpTheme` require Oh My Posh and a populated `$env:POSH_THEMES_PATH`. `Select-OmpTheme` also requires `fzf`.

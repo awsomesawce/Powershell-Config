@@ -15,7 +15,7 @@ RootModule = 'Formatters.psm1'
 ModuleVersion = '0.1.0'
 
 # Supported PSEditions
-# CompatiblePSEditions = @()
+CompatiblePSEditions = @('Desktop', 'Core')
 
 # ID used to uniquely identify this module
 GUID = 'f4a29a7e-e73b-4f67-b54a-f90b517cec80'
@@ -33,7 +33,7 @@ Copyright = '(c) Carl. All rights reserved.'
 Description = 'Functions and filters for formatting output'
 
 # Minimum version of the PowerShell engine required by this module
-# PowerShellVersion = ''
+PowerShellVersion = '5.1'
 
 # Name of the PowerShell host required by this module
 # PowerShellHostName = ''
@@ -98,7 +98,7 @@ PrivateData = @{
         Tags = @("formatting", "data", "scoop")
 
         # A URL to the license for this module.
-        # LicenseUri = ''
+        LicenseUri = 'https://github.com/awsomesawce/Powershell-Config/blob/main/LICENSE'
 
         # A URL to the main website for this project.
         # ProjectUri = ''

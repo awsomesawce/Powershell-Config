@@ -25,3 +25,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Removed stale `.NOTES` commentary from `Get-ScoopCompletions` about a symlink `Where-Object` filter that is no longer in the function.
 - The PowerShell profile uses `Set-Alias` instead of `New-Alias` so re-sourcing `$PROFILE` does not fail on aliases that already exist.
 - The PowerShell profile prepends `MyModules` to `$env:PSModulePath` only when that path is not already present, so re-sourcing `$PROFILE` does not add duplicate entries.
+- The PowerShell profile imports SearchTools only when `~/Documents/BASICS/SearchTools/SearchTools.psd1` exists, so startup does not error on machines without that module.

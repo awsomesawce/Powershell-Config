@@ -25,7 +25,13 @@ Set-Alias chtsh $env:USERPROFILE\Documents\BASICS\getChtsh.ps1 `
     -Description "Chtsh function"
 
 # TODO: Move module to $env:PSModulePath
-Import-Module $env:USERPROFILE/Documents/BASICS/SearchTools/SearchTools.psd1
+$searchToolsManifest = "$env:USERPROFILE/Documents/BASICS/SearchTools/SearchTools.psd1"
+if (Test-Path $searchToolsManifest) {
+    Import-Module $searchToolsManifest
+}
+else {
+    Write-Verbose "SearchTools manifest not found: $searchToolsManifest"
+}
 
 Set-Alias g git -Description "Super short git invokation ftw.  1/3 the length!"
 

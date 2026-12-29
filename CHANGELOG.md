@@ -26,3 +26,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The PowerShell profile uses `Set-Alias` instead of `New-Alias` so re-sourcing `$PROFILE` does not fail on aliases that already exist.
 - The PowerShell profile prepends `MyModules` to `$env:PSModulePath` only when that path is not already present, so re-sourcing `$PROFILE` does not add duplicate entries.
 - The PowerShell profile imports SearchTools only when `~/Documents/BASICS/SearchTools/SearchTools.psd1` exists, so startup does not error on machines without that module.
+- The PowerShell profile loads `gh` completions only when `gh` is installed, so startup does not error when GitHub CLI is missing.

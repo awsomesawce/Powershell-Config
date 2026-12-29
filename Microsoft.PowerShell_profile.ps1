@@ -37,7 +37,9 @@ Set-Alias g git -Description "Super short git invokation ftw.  1/3 the length!"
 
 # Extra completions - disable if shell startup is slow
 #(&mise activate pwsh) | out-string | Invoke-Expression
-(&gh completion --shell powershell) | out-string | Invoke-Expression
+if (Get-Command gh -ErrorAction Ignore) {
+    (&gh completion --shell powershell) | out-string | Invoke-Expression
+}
 #(&mise completions pwsh) | out-string | Invoke-Expression
 #(&aube completion powershell) | out-string | Invoke-Expression
 

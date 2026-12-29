@@ -12,6 +12,7 @@ Powershell config with a few homebrew modules.
 * `ScoopCompletions` - A module that finds completion scripts for programs installed by [Scoop]. See my post about it [here][Post about ScoopCompletions].
 
 * `MyUtils` - A module that contains a few utility functions (for now).
+  * `Get-Chtsh` - Fetches cheat sheets from [cheat.sh](https://cheat.sh). Alias: `cht`.
   * `Get-GitRepository` - Finds git repositories under a directory by looking for a `.git` folder.
   * `Get-InstalledThemes` - Gets a list of themes installed by [Oh-My-Posh].
   * `Select-OmpTheme` - Use `fzf` to switch between [Oh-My-Posh] themes.
@@ -25,7 +26,6 @@ Powershell config with a few homebrew modules.
 Some modules and commands which are referenced in this profile are not included in this GitHub repository.
 
 - SearchTools - Contains `Invoke-Search` which allows me to open a search in the browser from the command line.
-- chtsh - use Invoke-RestMethod to request cheatsheets from https://cheat.sh
 
 ## Future Plans
 

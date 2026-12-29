@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `Get-Chtsh` in the `MyUtils` module, with a `cht` alias. It queries cheat.sh, joins query words with `+`, preserves slashes, and supports `-NoColor` to strip ANSI colors.
 - Root `.gitattributes` with `* text=auto` so line endings stay consistent across platforms.
 - This changelog.
 
